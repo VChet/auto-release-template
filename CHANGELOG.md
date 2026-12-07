@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## 1.2.2 (2026-12-07)
+
+### Documentation
+
+* **README:** clarify release workflow ([ddbe726](https://github.com/VChet/auto-release-template/commit/ddbe7268adf90e9a7c0a57ad92490af3ccf03c80))
+
 ## 1.2.1 (2026-02-15)
 
 ### Documentation
