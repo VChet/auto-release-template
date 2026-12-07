@@ -3,20 +3,24 @@
 [![version][version-img]][version-href]
 ![prs-welcome][prs-welcome-img]
 
-Creates GitHub Releases automatically. Package publishing is documented separately [in the Wiki][wiki-link].
+Automates versioning, changelog generation, and GitHub Release creation while keeping release preparation and publication under your control.
+
+Package publishing is optional and documented separately in the [Wiki][wiki-link].
 
 ## How It Works
 
-1. Commit your changes following the [Conventional Commits][conventional-commits-link].
-1. Run `npm run release`, which bumps the version, updates `CHANGELOG.md`, creates a commit, and adds a Git tag.
-1. Push the changes using `git push --follow-tags`.
-1. The GitHub Action detects the new tag and publishes a GitHub Release with the generated changelog.
+1. Commit your changes following the [Conventional Commits][conventional-commits-link] convention.
+1. Run `npm run release`. It bumps the version, updates `CHANGELOG.md`, creates a release commit, and adds a Git tag locally.
+1. Review the generated changes and push when ready: `git push --follow-tags`.
+1. The GitHub Action detects the pushed tag and creates a GitHub Release with the corresponding changelog section.
+
+To preview the release without modifying files or creating Git objects, run `npm run release -- --dry-run`.
 
 ## Components
 
 - [absolute-version/commit-and-tag-version][commit-and-tag-version-link] – bumps version, updates `CHANGELOG.md`, creates a commit and a Git tag.
-- [yashanand1910/standard-release-notes][standard-release-notes-link] – generates release notes.
-- [softprops/action-gh-release][action-gh-release-link] – creates and publishes GitHub Releases.
+- [yashanand1910/standard-release-notes][standard-release-notes-link] – extracts the release notes for the current version from `CHANGELOG.md`.
+- [softprops/action-gh-release][action-gh-release-link] – creates GitHub Releases from pushed tags.
 
 ## Customization
 
